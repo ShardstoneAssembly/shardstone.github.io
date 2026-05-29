@@ -35,6 +35,12 @@
     },
     {
       "image": "/assets/images/insided.jpg"
+    },
+    {
+      "image": "/assets/images/testimonial2.png"
+    },
+    {
+      "image": "/assets/images/testimonial1.png"
     }
   ],
   "extra_products": [
@@ -63,12 +69,6 @@
         },
         {
           "image": "/assets/images/scavenger-nomads-of-uncharted-worlds-book-608699.webp"
-        },
-        {
-          "image": "/assets/images/testimonial1.png"
-        },
-        {
-          "image": "/assets/images/testimonial2.png"
         }
       ]
     },
