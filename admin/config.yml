@@ -147,12 +147,12 @@ collections:
             name: "newsletter"
             widget: "object"
             fields:
-              - { label: "FormSubmit Address", name: "form_address", widget: "string", required: false, hint: "Your email, or better the private code FormSubmit sends you after you confirm it. Leave empty to hide the form" }
+              - { label: "EmailOctopus Form Link", name: "form_script", widget: "string", required: false, hint: "The address ending in .js from the form code in EmailOctopus. Leave empty to hide the signup" }
               - { label: "Heading", name: "heading", widget: "string" }
               - { label: "Text", name: "text", widget: "string" }
               - { label: "Button Text", name: "button", widget: "string" }
               - { label: "Small Print", name: "small_print", widget: "text" }
-              - { label: "Automatic Reply", name: "welcome_email", widget: "text", hint: "Sent to each person who signs up" }
+              - { label: "Message After Signing Up", name: "success_text", widget: "text" }
           - { label: "GoatCounter Code", name: "goatcounter_code", widget: "string", required: false, hint: "Only the first part of your address: for example.goatcounter.com enter example" }
 
   # ─── PRODUCT PAGES ───────────────────────────────────────────────────────────
