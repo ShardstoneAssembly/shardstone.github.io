@@ -1,0 +1,49 @@
+{
+  "image": "/assets/images/crimson-catalyst-banner.jpg",
+  "title": "Shardstone Assembly",
+  "text": "Tabletop worlds by Dominus and Marquis. Home of Scavenger and Sküllbox.",
+  "products": [
+    {
+      "title": "Scavenger Quickstart",
+      "text": "New here? Start here.",
+      "price": "Free",
+      "image": "/assets/images/quick_cover.jpg",
+      "url": "/scavenger/#scavenger-quickstart"
+    },
+    {
+      "title": "Scavenger: Nomads",
+      "text": "A Bronze Age world for 5E. Now in print.",
+      "price": "From $12",
+      "image": "/assets/images/Coverart.jpg",
+      "url": "/scavenger/"
+    },
+    {
+      "title": "Crimson Catalyst",
+      "text": "464+ pages of alien magic and monsters.",
+      "price": "From $20",
+      "image": "/assets/images/scavcrimsoncover.jpg",
+      "url": "/scavenger/#scavenger-crimson-catalyst"
+    },
+    {
+      "title": "Sküllbox",
+      "text": "The punk RPG where you play the skulls.",
+      "price": "From $5",
+      "image": "/assets/images/Cover_front.jpg",
+      "url": "/skullbox/"
+    }
+  ],
+  "buttons": [
+    {
+      "text": "Join our Discord",
+      "url": "https://discord.gg/2Cdj9EudsU"
+    },
+    {
+      "text": "Art prints",
+      "url": "https://www.inprnt.com/gallery/shardstone/"
+    },
+    {
+      "text": "Visit the website",
+      "url": "/"
+    }
+  ]
+}

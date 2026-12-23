@@ -27,7 +27,7 @@
 </head>
 <body>
 
-  {% include "nav.njk" %}
+  {% if not hideNav %}{% include "nav.njk" %}{% endif %}
 
   {{ content | safe }}
 

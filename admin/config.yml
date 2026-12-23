@@ -113,6 +113,31 @@ collections:
                   - { label: "Link (chain icon)", value: "link" }
               - { label: "URL", name: "url", widget: "string" }
 
+      - name: "links"
+        label: "Links Page (for social bios)"
+        file: "_data/links.json"
+        format: "json"
+        fields:
+          - { label: "Top Image", name: "image", widget: "image" }
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Text", name: "text", widget: "string" }
+          - label: "Products"
+            name: "products"
+            widget: "list"
+            hint: "The first one is highlighted in red"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Short Text", name: "text", widget: "string" }
+              - { label: "Price", name: "price", widget: "string" }
+              - { label: "Cover Image", name: "image", widget: "image" }
+              - { label: "URL", name: "url", widget: "string" }
+          - label: "Buttons"
+            name: "buttons"
+            widget: "list"
+            fields:
+              - { label: "Button Text", name: "text", widget: "string" }
+              - { label: "Button URL", name: "url", widget: "string" }
+
       - name: "settings"
         label: "Newsletter & Statistics"
         file: "_data/settings.json"

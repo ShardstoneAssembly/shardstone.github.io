@@ -1,0 +1,37 @@
+---
+layout: base.njk
+title: Links — Shardstone Assembly
+permalink: /links/index.html
+hideNav: true
+eleventyComputed:
+  description: "{{ links.text }}"
+  share_image: "{{ links.image }}"
+---
+<main class="links-page">
+  <img src="{{ links.image }}" alt="" class="links-art" sizes="(max-width: 768px) 800px, 100vw" fetchpriority="high">
+  <div class="links-inner">
+    <h1>{{ links.title }}</h1>
+    <p class="links-intro">{{ links.text }}</p>
+
+    <ul class="links-products">
+      {% for item in links.products %}
+      <li>
+        <a href="{{ item.url }}" data-goatcounter-click="links page: {{ item.title }}">
+          <img src="{{ item.image }}" alt="" sizes="72px">
+          <span class="links-name">{{ item.title }}</span>
+          <span class="links-text">{{ item.text }}</span>
+          <span class="links-price">{{ item.price }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+
+    <div class="links-buttons">
+      {% for btn in links.buttons %}<a href="{{ btn.url }}">{{ btn.text }}</a>{% endfor %}
+    </div>
+
+    <div class="links-social">
+      {% include "social.njk" %}
+    </div>
+  </div>
+</main>
