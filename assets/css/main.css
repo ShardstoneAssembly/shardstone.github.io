@@ -954,6 +954,22 @@ figcaption {
   mask-image: linear-gradient(to top, transparent, #000 14%);
 }
 .links-inner { position: relative; max-width: 560px; margin: 0 auto; padding: 12px 16px 40px; }
+.links-main { position: relative; }
+.links-side { display: none; }
+/* Wide screens: the character stands left of the title and books, as tall as both */
+@media (min-width: 980px) {
+  .links-inner--art { box-sizing: border-box; max-width: 940px; padding-left: 364px; }
+  .links-side {
+    display: block;
+    position: absolute;
+    top: 0;
+    right: calc(100% + 48px);
+    width: 300px;
+    height: 100%;
+    object-fit: contain;
+    object-position: right center;
+  }
+}
 .links-page h1 { font-family: var(--font-display); font-size: clamp(34px, 11.2vw, 64px); font-weight: 400; letter-spacing: 0.03em; line-height: 1; }
 .links-intro { font-size: 17px; line-height: 1.5; margin: 10px 0 24px; text-wrap: pretty; }
 .links-products { list-style: none; display: grid; gap: 10px; }

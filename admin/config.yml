@@ -121,6 +121,8 @@ collections:
           - { label: "Top Image", name: "image", widget: "image" }
           - { label: "Title", name: "title", widget: "string" }
           - { label: "Text", name: "text", widget: "string" }
+          - { label: "Side Image", name: "side_image", widget: "image", required: false, hint: "Character left of the books, on wide screens only. Best as a PNG without background" }
+          - { label: "Side Image Description", name: "side_image_alt", widget: "string", required: false }
           - label: "Products"
             name: "products"
             widget: "list"
