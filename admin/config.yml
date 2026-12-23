@@ -108,8 +108,26 @@ collections:
                   - { label: "Discord", value: "discord" }
                   - { label: "Itch.io", value: "itchio" }
                   - { label: "Twitter / X", value: "twitter" }
+                  - { label: "DriveThruRPG", value: "drivethrurpg" }
                   - { label: "Link (chain icon)", value: "link" }
               - { label: "URL", name: "url", widget: "string" }
+
+      - name: "settings"
+        label: "Newsletter & Statistics"
+        file: "_data/settings.json"
+        format: "json"
+        fields:
+          - label: "Newsletter Signup"
+            name: "newsletter"
+            widget: "object"
+            fields:
+              - { label: "FormSubmit Address", name: "form_address", widget: "string", required: false, hint: "Your email, or better the private code FormSubmit sends you after you confirm it. Leave empty to hide the form" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Text", name: "text", widget: "string" }
+              - { label: "Button Text", name: "button", widget: "string" }
+              - { label: "Small Print", name: "small_print", widget: "text" }
+              - { label: "Automatic Reply", name: "welcome_email", widget: "text", hint: "Sent to each person who signs up" }
+          - { label: "GoatCounter Code", name: "goatcounter_code", widget: "string", required: false, hint: "Only the first part of your address: for example.goatcounter.com enter example" }
 
   # ─── PRODUCT PAGES ───────────────────────────────────────────────────────────
 

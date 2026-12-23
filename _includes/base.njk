@@ -16,7 +16,10 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/png" href="/assets/images/logo.png">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" href="/assets/icons/favicon-96.png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  {% if noindex %}<meta name="robots" content="noindex">{% endif %}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -27,6 +30,20 @@
   {% include "nav.njk" %}
 
   {{ content | safe }}
+
+  {% include "newsletter.njk" %}
+
+  {% if settings.goatcounter_code %}
+  <script>
+  // Counts clicks on links that leave the site, such as the shop buttons
+  document.querySelectorAll('a[href^="http"]').forEach(function (a) {
+    if (a.hostname === location.hostname) return;
+    a.dataset.goatcounterClick = 'click: ' + a.hostname.replace('www.', '') + a.pathname;
+    a.dataset.goatcounterTitle = (a.textContent.trim().replace(/\s+/g, ' ') || a.title).slice(0, 80) + ' (on ' + location.pathname + ')';
+  });
+  </script>
+  <script data-goatcounter="https://{{ settings.goatcounter_code }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  {% endif %}
 
 </body>
 </html>

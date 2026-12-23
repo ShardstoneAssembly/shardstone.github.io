@@ -28,6 +28,7 @@ module.exports = function(eleventyConfig) {
 
   eleventyConfig.addPassthroughCopy('assets');
   eleventyConfig.addPassthroughCopy('admin');
+  eleventyConfig.addPassthroughCopy({ 'assets/icons/favicon.ico': 'favicon.ico' });
 
   return {
     dir: {

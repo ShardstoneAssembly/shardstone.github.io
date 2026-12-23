@@ -1,0 +1,11 @@
+{
+  "newsletter": {
+    "form_address": "redshardstone@gmail.com",
+    "heading": "News from the Shardstone Assembly",
+    "text": "New books, zines and Kickstarters, straight to your inbox.",
+    "button": "Sign up",
+    "small_print": "We only use your address to send our news. Reply \"unsubscribe\" to any email to leave. Signups reach us through FormSubmit.",
+    "welcome_email": "Thanks for signing up for news from Shardstone Assembly! Your free Scavenger Quickstart is here: https://shardstone.itch.io/scavenger-quickstart\n\nDidn't sign up? Reply \"unsubscribe\" and we'll remove your address."
+  },
+  "goatcounter_code": ""
+}
