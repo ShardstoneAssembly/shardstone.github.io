@@ -658,18 +658,23 @@ figcaption {
    RESPONSIVE
    ============================================================ */
 @media (max-width: 768px) {
-  :root { --gutter: 20px; }
+  :root { --gutter: 20px; --nav-height: 88px; }
 
+  /* Two rows: brand and social icons, then the page links */
   .nav {
     grid-template-columns: 1fr auto;
-    padding: 0 16px;
-    height: auto;
-    padding-top: 10px;
-    padding-bottom: 10px;
-    gap: 8px;
-    flex-wrap: wrap;
+    align-content: center;
+    padding: 0 14px 0 20px;
+    gap: 4px 8px;
   }
-  .nav-social { display: none; } /* Simplified on mobile */
+  .nav-brand { order: 1; text-align: left; letter-spacing: 0.1em; }
+  .nav-social { order: 2; gap: 0; }
+  .social-icon { padding: 9px 6px; }
+  .nav-links { order: 3; grid-column: 1 / -1; gap: 24px; }
+  .nav-link { padding: 10px 0; }
+
+  .product-title-logo { max-width: 100%; height: auto; }
+  .product-entry-title { text-align: center; letter-spacing: 0.1em; }
 
   .product-entry-inner,
   .about-intro-inner,
