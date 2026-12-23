@@ -812,15 +812,59 @@ figcaption {
   margin-bottom: 12px;
 }
 .newsletter p { font-size: 17px; line-height: 1.55; }
-.newsletter label { display: block; font-size: 15px; font-weight: 700; margin-bottom: 8px; }
-.newsletter-row { display: flex; }
-.newsletter-row input, .newsletter-row button { font: inherit; font-size: 17px; height: 52px; border: 0; border-radius: 0; }
-.newsletter-row input { flex: 1; min-width: 0; padding: 0 16px; background: #fff; color: #1a1a1a; }
-.newsletter-row button { padding: 0 24px; background: #111; color: #fff; font-weight: 700; cursor: pointer; transition: background 0.2s; }
-.newsletter-row button:hover { background: #333; }
-.newsletter-row button:disabled { background: #444; cursor: progress; }
-.newsletter-wait { font-weight: 700; margin-top: 12px; }
-.newsletter-row :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.newsletter .newsletter-label { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+.newsletter .newsletter-done { font-size: 19px; font-weight: 700; }
+.newsletter a { text-decoration: underline; text-underline-offset: 3px; }
+.newsletter :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+/* EmailOctopus brings its own styles, so ours have to insist */
+#newsletter-email { min-height: 92px; scroll-margin-top: 160px; }
+#newsletter-email .inline-container { max-width: none !important; }
+#newsletter-email .inline-container, #newsletter-email .inline-container * { font-family: inherit !important; }
+#newsletter-email .emailoctopus-form-wrapper { margin: 0 !important; max-width: none !important; padding: 0 !important; }
+#newsletter-email .main-form { display: flex !important; flex-wrap: nowrap !important; gap: 0 !important; margin: 0 !important; }
+#newsletter-email [eo-form-fields-container] { flex: 1 1 auto !important; min-width: 0 !important; margin: 0 !important; padding: 0 !important; }
+#newsletter-email .emailoctopus-form-row { margin: 0 !important; }
+#newsletter-email input[type=email] {
+  width: 100% !important;
+  height: 52px !important;
+  margin: 0 !important;
+  padding: 0 16px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #fff !important;
+  color: #1a1a1a !important;
+  font-size: 17px !important;
+}
+#newsletter-email input[type=submit] {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  height: 52px !important;
+  margin: 0 !important;
+  padding: 0 24px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #111 !important;
+  color: #fff !important;
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  cursor: pointer;
+}
+#newsletter-email input[type=submit]:hover { background: #333 !important; }
+#newsletter-email input[type=submit]:disabled { background: #444 !important; opacity: 1 !important; cursor: progress; }
+#newsletter-email .emailoctopus-success-message { display: none !important; }
+#newsletter-email .emailoctopus-error-message { color: #fff !important; font-size: 16px !important; font-weight: 700 !important; text-align: left !important; margin: 0 !important; }
+#newsletter-email .emailoctopus-error-message:not(:empty) { margin-bottom: 10px !important; }
+#newsletter-email .inline-container > div,
+#newsletter-email .form-container,
+#newsletter-email form { width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+/* Turns the "Powered by EmailOctopus" line white, so it can be read on red */
+#newsletter-email .mastfoot { margin-top: 10px !important; filter: brightness(0) invert(1); }
+#newsletter-email .text-center,
+#newsletter-email .mastfoot .inner { text-align: left !important; margin: 0 !important; padding: 0 !important; }
+#newsletter-email .mastfoot p { justify-content: flex-start !important; margin: 0 !important; }
 .newsletter .newsletter-small { font-size: 14px; line-height: 1.5; margin-top: 12px; }
 
 .message-page {

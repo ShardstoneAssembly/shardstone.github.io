@@ -1,40 +1,47 @@
 {% set news = settings.newsletter %}
-{% if news.form_address and not hideNewsletter %}
+{% if news.form_script and not hideNewsletter %}
 <section class="newsletter">
   <div class="newsletter-inner">
     <div>
       <h2>{{ news.heading }}</h2>
       <p>{{ news.text }}</p>
     </div>
-    <form action="https://formsubmit.co/{{ news.form_address }}" method="POST">
-      <label for="newsletter-email">Your email address</label>
-      <div class="newsletter-row">
-        <input type="email" id="newsletter-email" name="email" autocomplete="email" required>
-        <button type="submit">{{ news.button }}</button>
-      </div>
-      <input type="text" name="_honey" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <input type="hidden" name="_subject" value="New newsletter signup">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_next" value="https://shardstone.net/thanks/">
-      <input type="hidden" name="_autoresponse" value="{{ news.welcome_email }}">
-      <p class="newsletter-wait" role="status" hidden>Sending your signup. This can take a minute, so please keep this page open.</p>
-      <p class="newsletter-small">{{ news.small_print }}</p>
-    </form>
+    <div>
+      <p class="newsletter-label">Your email address</p>
+      {# EmailOctopus draws its form in here. #newsletter-email is also linked from Linktree. #}
+      <div id="newsletter-email" data-script="{{ news.form_script }}" data-button="{{ news.button }}"></div>
+      <p class="newsletter-done" role="status" hidden>{{ news.success_text }} Until then, <a href="/scavenger/#scavenger-quickstart">the Scavenger Quickstart is free</a>.</p>
+      <p class="newsletter-small">{{ news.small_print }} Protected by reCAPTCHA (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">privacy</a>, <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">terms</a>).</p>
+    </div>
   </div>
   <script>
   (function () {
-    var form = document.querySelector('.newsletter form');
-    var button = form.querySelector('button');
-    var wait = form.querySelector('.newsletter-wait');
-    var label = button.textContent;
-    function sending(on) {
-      button.disabled = on;
-      button.textContent = on ? 'Sending…' : label;
-      wait.hidden = !on;
-    }
-    form.addEventListener('submit', function () { sending(true); });
-    // Reset when the visitor comes back with the browser's Back button
-    window.addEventListener('pageshow', function () { sending(false); });
+    var box = document.getElementById('newsletter-email');
+    var done = document.querySelector('.newsletter-done');
+    var ready = false;
+
+    // Use our button text, and our own message once the signup went through
+    new MutationObserver(function () {
+      var button = box.querySelector('input[type=submit]');
+      if (button && !ready) { ready = true; button.value = box.dataset.button; }
+      var success = box.querySelector('.emailoctopus-success-message');
+      if (success && success.textContent.trim() && done.hidden) {
+        done.hidden = false;
+        document.querySelector('.newsletter-label').hidden = true;
+      }
+    }).observe(box, { childList: true, subtree: true, characterData: true });
+
+    // Load the form only when the visitor gets near it
+    var watcher = new IntersectionObserver(function (entries) {
+      if (!entries.some(function (e) { return e.isIntersecting; })) return;
+      watcher.disconnect();
+      var script = document.createElement('script');
+      script.async = true;
+      script.src = box.dataset.script;
+      script.dataset.form = box.dataset.script.match(/([^\/]+)\.js$/)[1];
+      box.appendChild(script);
+    }, { rootMargin: '800px' });
+    watcher.observe(box);
   })();
   </script>
 </section>
