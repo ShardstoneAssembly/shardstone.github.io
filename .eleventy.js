@@ -21,6 +21,9 @@ module.exports = function(eleventyConfig) {
       .sort((a, b) => b.date - a.date);
   });
 
+  // Changes on every build so browsers fetch the current stylesheet
+  eleventyConfig.addGlobalData('buildVersion', String(Date.now()));
+
   eleventyConfig.addPassthroughCopy('assets');
   eleventyConfig.addPassthroughCopy('admin');
 
