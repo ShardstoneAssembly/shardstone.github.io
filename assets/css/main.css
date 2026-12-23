@@ -953,4 +953,5 @@ figcaption {
   .links-products a { column-gap: 12px; padding-right: 12px; }
   .links-name { font-size: 17px; }
   .links-price { font-size: 15px; }
+  .nav-links { gap: 14px; }
 }

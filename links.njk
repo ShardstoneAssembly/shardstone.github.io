@@ -20,7 +20,7 @@ eleventyComputed:
           <img src="{{ item.image }}" alt="" sizes="72px">
           <span class="links-name">{{ item.title }}</span>
           <span class="links-text">{{ item.text }}</span>
-          <span class="links-price">{{ item.price }}</span>
+          {% if item.price %}<span class="links-price">{{ item.price }}</span>{% endif %}
         </a>
       </li>
       {% endfor %}

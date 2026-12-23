@@ -5,29 +5,29 @@
   "products": [
     {
       "title": "Scavenger Quickstart",
-      "text": "New here? Start here.",
-      "price": "Free",
+      "text": "Start here free.",
+      "price": "",
       "image": "/assets/images/quick_cover.jpg",
       "url": "/scavenger/#scavenger-quickstart"
     },
     {
       "title": "Nomads of Uncharted Worlds",
       "text": "Scavenger setting for 5E. Now in print.",
-      "price": "From $12",
+      "price": "",
       "image": "/assets/images/Coverart.jpg",
       "url": "/scavenger/"
     },
     {
       "title": "Scavenger: Crimson Catalyst",
       "text": "464+ pages of alien magic and monsters.",
-      "price": "From $20",
+      "price": "",
       "image": "/assets/images/scavcrimsoncover.jpg",
       "url": "/scavenger/#scavenger-crimson-catalyst"
     },
     {
       "title": "Sküllbox",
       "text": "The punk RPG where you play the skulls.",
-      "price": "From $5",
+      "price": "",
       "image": "/assets/images/Cover_front.jpg",
       "url": "/skullbox/"
     }

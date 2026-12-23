@@ -11,6 +11,10 @@
     {
       "label": "About",
       "url": "/about/"
+    },
+    {
+      "label": "Links",
+      "url": "/links/"
     }
   ],
   "social_links": [
