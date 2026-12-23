@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/main.css?v=1798049211840">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1798051693411">
 </head>
 <body>
 
@@ -36,8 +36,6 @@
     <a href="/skullbox/" class="nav-link">Sküllbox</a>
     
     <a href="/about/" class="nav-link">About</a>
-    
-    <a href="/links/" class="nav-link">Links</a>
     
   </div>
 
@@ -210,9 +208,26 @@
       <input type="hidden" name="_autoresponse" value="Thanks for signing up for news from Shardstone Assembly! Your free Scavenger Quickstart is here: https://shardstone.itch.io/scavenger-quickstart
 
 Didn&#39;t sign up? Reply &quot;unsubscribe&quot; and we&#39;ll remove your address.">
+      <p class="newsletter-wait" role="status" hidden>Sending your signup. This can take a minute, so please keep this page open.</p>
       <p class="newsletter-small">We only use your address to send our news. Reply &quot;unsubscribe&quot; to any email to leave. Signups reach us through FormSubmit.</p>
     </form>
   </div>
+  <script>
+  (function () {
+    var form = document.querySelector('.newsletter form');
+    var button = form.querySelector('button');
+    var wait = form.querySelector('.newsletter-wait');
+    var label = button.textContent;
+    function sending(on) {
+      button.disabled = on;
+      button.textContent = on ? 'Sending…' : label;
+      wait.hidden = !on;
+    }
+    form.addEventListener('submit', function () { sending(true); });
+    // Reset when the visitor comes back with the browser's Back button
+    window.addEventListener('pageshow', function () { sending(false); });
+  })();
+  </script>
 </section>
 
 
