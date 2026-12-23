@@ -1,4 +1,90 @@
 {
+  "meta_description": "Independent tabletop RPG books and zines: the Scavenger setting for D&D 5E, Crimson Catalyst, and Sküllbox, the punk rules-lite dungeon game.",
+  "share_image": "/assets/images/shardstone_wall.jpg",
+  "hero": {
+    "image": "/assets/images/bg1.jpg",
+    "logo": "/assets/images/scavlogo.png",
+    "title": "Scavenger",
+    "text": "A ravaged Bronze Age world where the only hope is an ancient gateway to other dimensions. An illustrated campaign setting for D&D 5E.",
+    "buttons": [
+      {
+        "text": "Get the book",
+        "url": "/scavenger/"
+      },
+      {
+        "text": "Start with the free Quickstart",
+        "url": "/scavenger/#scavenger-quickstart"
+      }
+    ]
+  },
+  "products_heading": "Books and zines",
+  "products": [
+    {
+      "title": "Nomads of Uncharted Worlds",
+      "text": "The Scavenger campaign setting and art book for D&D 5E.",
+      "price": "From $12",
+      "link_text": "See editions",
+      "image": "/assets/images/Coverart.jpg",
+      "url": "/scavenger/"
+    },
+    {
+      "title": "Crimson Catalyst",
+      "text": "Setting guide, rules expansion, monsters and adventure generators in over 464 pages.",
+      "price": "From $20",
+      "link_text": "See editions",
+      "image": "/assets/images/scavcrimsoncover.jpg",
+      "url": "/scavenger/#scavenger-crimson-catalyst"
+    },
+    {
+      "title": "Sküllbox",
+      "text": "Punk skulls defend their dungeon from wanna-be heroes. Rules-lite, six-sided dice only.",
+      "price": "From $5",
+      "link_text": "See the zine",
+      "image": "/assets/images/Cover_front.jpg",
+      "url": "/skullbox/"
+    },
+    {
+      "title": "Scavenger Quickstart",
+      "text": "A short introduction to the world, its magic and its cultures.",
+      "price": "Free",
+      "link_text": "Get it free",
+      "image": "/assets/images/quick_cover.jpg",
+      "url": "/scavenger/#scavenger-quickstart"
+    }
+  ],
+  "feature": {
+    "title": "Limited edition hardcover",
+    "image": "/assets/images/scavenger-nomads-of-uncharted-worlds-book-546813.webp",
+    "image_alt": "The Scavenger hardcover resting on its dark blue slipcase",
+    "text": "The Kickstarter edition of Nomads of Uncharted Worlds, in a slipcase with:\n\n- 236-page full color hardcover with red gilded pages and a ribbon bookmark\n- Two 24\" x 24\" maps, Torn and Akara\n- Ivory Guard art print\n- PDFs",
+    "button_text": "Buy at Exalted Funeral, $80",
+    "button_url": "https://www.exaltedfuneral.com/products/scavenger"
+  },
+  "quotes": [
+    {
+      "text": "Scavenger is a richly detailed and beautifully realised setting, with genuine mystery, mysticism and adventure over every hill.",
+      "author": "Lloyd Collins, Skald Publishing"
+    },
+    {
+      "text": "Campaigns take shape and the stories that result are as rich and epic as myths from an age gone by.",
+      "author": "Taylor Jeffrey, on Crimson Catalyst"
+    }
+  ],
   "tagline": "Independent creators of tabletop worlds",
+  "about_text": "We are an independent publisher of storytelling games and fantastical worlds designed to push the boundaries of imagination. More than 1000 backers supported Scavenger on Kickstarter, and more than 400 supported Sküllbox.",
+  "about_buttons": [
+    {
+      "text": "Join our Discord",
+      "url": "https://discord.gg/2Cdj9EudsU"
+    },
+    {
+      "text": "Art prints",
+      "url": "https://www.inprnt.com/gallery/shardstone/"
+    },
+    {
+      "text": "About us",
+      "url": "/about/"
+    }
+  ],
   "landing_bg": "/assets/images/shardstone_wall.jpg"
 }

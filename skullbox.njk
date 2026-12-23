@@ -1,6 +1,9 @@
 ---
 layout: base.njk
 title: Skullbox — Shardstone Assembly
+eleventyComputed:
+  description: "{{ skullbox.meta_description }}"
+  share_image: "{{ skullbox.share_image }}"
 ---
 
 <main class="product-page" style="--hero-bg: url('{{ skullbox.hero_bg }}');">
@@ -45,14 +48,14 @@ title: Skullbox — Shardstone Assembly
     {% if skullbox.gallery and skullbox.gallery.length %}
     <section class="gallery">
       <div class="gallery-grid">
-        {% for item in skullbox.gallery %}<div class="gallery-item"><img src="{{ item.image }}" alt="Screenshot" loading="lazy"></div>{% endfor %}
+        {% for item in skullbox.gallery %}<div class="gallery-item"><img src="{{ item.image }}" alt="Screenshot" sizes="(max-width: 768px) 50vw, 430px" loading="lazy"></div>{% endfor %}
       </div>
     </section>
     {% endif %}
 
     {% if skullbox.extra_products and skullbox.extra_products.length %}
       {% for ep in skullbox.extra_products %}
-      <section class="product-entry product-entry--extra">
+      <section class="product-entry product-entry--extra" id="{{ ep.title | slugify }}">
         <div class="product-entry-divider">
           {% if ep.title_logo %}<img src="{{ ep.title_logo }}" alt="{{ ep.title }}" class="product-title-logo product-title-logo--sm">
           {% else %}<h2 class="product-entry-title">{{ ep.title }}</h2>{% endif %}
@@ -69,7 +72,7 @@ title: Skullbox — Shardstone Assembly
           {% if ep.cover_image %}
           <div class="product-cover">
             {% if ep.cover_link %}<a href="{{ ep.cover_link }}" target="_blank" rel="noopener noreferrer">{% endif %}
-            <img src="{{ ep.cover_image }}" alt="{{ ep.title }}">
+            <img src="{{ ep.cover_image }}" alt="{{ ep.title }}" loading="lazy">
             {% if ep.cover_link %}</a>{% endif %}
           </div>
           {% endif %}
@@ -78,7 +81,7 @@ title: Skullbox — Shardstone Assembly
       {% if ep.gallery and ep.gallery.length %}
       <section class="gallery">
         <div class="gallery-grid">
-          {% for item in ep.gallery %}<div class="gallery-item"><img src="{{ item.image }}" alt="Screenshot" loading="lazy"></div>{% endfor %}
+          {% for item in ep.gallery %}<div class="gallery-item"><img src="{{ item.image }}" alt="Screenshot" sizes="(max-width: 768px) 50vw, 430px" loading="lazy"></div>{% endfor %}
         </div>
       </section>
       {% endif %}
@@ -97,7 +100,7 @@ title: Skullbox — Shardstone Assembly
 (function(){
   var lb=document.getElementById('lightbox'),img=document.getElementById('lightbox-img');
   document.querySelectorAll('.gallery-item img').forEach(function(i){
-    i.addEventListener('click',function(){img.src=i.src;lb.classList.add('is-open');lb.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';});
+    i.addEventListener('click',function(){img.src=i.dataset.full||i.src;lb.classList.add('is-open');lb.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';});
   });
   function close(){lb.classList.remove('is-open');lb.setAttribute('aria-hidden','true');document.body.style.overflow='';setTimeout(function(){img.src='';},300);}
   document.getElementById('lightbox-close').addEventListener('click',close);

@@ -1,8 +1,75 @@
 ---
 layout: base.njk
-title: Shardstone Assembly
+title: Shardstone Assembly — Tabletop RPG books and zines
+eleventyComputed:
+  description: "{{ general.meta_description }}"
+  share_image: "{{ general.share_image }}"
 ---
-<main
-  class="landing"
-  style="{% if general.landing_bg %}background-image: url('{{ general.landing_bg }}');{% endif %}"
-></main>
+{% set hero = general.hero %}
+{% set feature = general.feature %}
+<main class="home">
+
+  <section class="home-hero">
+    <img src="{{ hero.image }}" alt="" class="home-hero-image" sizes="100vw" fetchpriority="high">
+    <div class="home-hero-text">
+      <h1>{% if hero.logo %}<img src="{{ hero.logo }}" alt="{{ hero.title }}" sizes="(max-width: 768px) 90vw, 560px">{% else %}{{ hero.title }}{% endif %}</h1>
+      <p>{{ hero.text }}</p>
+      <div class="home-buttons">
+        {% for btn in hero.buttons %}<a href="{{ btn.url }}" class="home-btn{% if loop.first %} home-btn--main{% endif %}">{{ btn.text }}</a>{% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="home-products">
+    <h2 class="home-heading">{{ general.products_heading }}</h2>
+    <ul class="home-grid">
+      {% for item in general.products %}
+      <li>
+        <a href="{{ item.url }}" class="home-card">
+          <img src="{{ item.image }}" alt="" sizes="(max-width: 768px) 45vw, 270px" loading="lazy">
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.text }}</p>
+          <span class="home-price">{{ item.price }}</span>
+          <span class="home-card-link">{{ item.link_text }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  {% if feature and feature.title %}
+  <section class="home-feature">
+    <img src="{{ feature.image }}" alt="{{ feature.image_alt }}" sizes="(max-width: 768px) 100vw, 55vw" loading="lazy">
+    <div class="home-feature-text">
+      <h2 class="home-heading">{{ feature.title }}</h2>
+      <div class="home-copy">{{ feature.text | markdown | safe }}</div>
+      <a href="{{ feature.button_url }}" class="home-btn home-btn--main"{% if feature.button_url.startsWith('http') %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ feature.button_text }}</a>
+    </div>
+  </section>
+  {% endif %}
+
+  {% if general.quotes and general.quotes.length %}
+  <section class="home-quotes">
+    <div class="home-quotes-inner">
+      {% for q in general.quotes %}
+      <figure>
+        <blockquote>{{ q.text }}</blockquote>
+        <figcaption>{{ q.author }}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="home-about">
+    <div class="home-about-text">
+      <h2 class="home-heading">{{ general.tagline }}</h2>
+      <p class="home-copy">{{ general.about_text }}</p>
+      <div class="home-buttons">
+        {% for btn in general.about_buttons %}<a href="{{ btn.url }}" class="home-btn"{% if btn.url.startsWith('http') %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ btn.text }}</a>{% endfor %}
+      </div>
+    </div>
+    <img src="{{ general.landing_bg }}" alt="Shardstone Assembly emblem: a red shard inside a spiked black ring" sizes="(max-width: 768px) 100vw, 55vw" loading="lazy">
+  </section>
+
+</main>

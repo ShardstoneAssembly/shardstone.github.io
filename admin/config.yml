@@ -21,8 +21,61 @@ collections:
         file: "_data/general.json"
         format: "json"
         fields:
-          - { label: "Tagline", name: "tagline", widget: "string", hint: "Short line shown under the logo on the landing page" }
-          - { label: "Landing Background Image", name: "landing_bg", widget: "image", hint: "Full-screen image behind the logo" }
+          - { label: "Search and Share Description", name: "meta_description", widget: "string", hint: "Shown in Google and when the site is shared" }
+          - { label: "Share Image", name: "share_image", widget: "image", hint: "Shown when the site is shared on Discord, Facebook etc. Cropped to 1200 x 630" }
+          - label: "Top Banner"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Background Image", name: "image", widget: "image" }
+              - { label: "Logo Image", name: "logo", widget: "image", required: false, hint: "Leave empty to show the title as text" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Text", name: "text", widget: "text" }
+              - label: "Buttons"
+                name: "buttons"
+                widget: "list"
+                fields:
+                  - { label: "Button Text", name: "text", widget: "string" }
+                  - { label: "Button URL", name: "url", widget: "string" }
+          - { label: "Products Heading", name: "products_heading", widget: "string" }
+          - label: "Products"
+            name: "products"
+            widget: "list"
+            hint: "Prices here are separate from the ones on the product pages. Update both."
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Short Text", name: "text", widget: "string" }
+              - { label: "Price", name: "price", widget: "string", hint: "e.g. From $12 or Free" }
+              - { label: "Link Text", name: "link_text", widget: "string" }
+              - { label: "Cover Image", name: "image", widget: "image" }
+              - { label: "URL", name: "url", widget: "string" }
+          - label: "Featured Product"
+            name: "feature"
+            widget: "object"
+            hint: "Clear the title to hide this section"
+            fields:
+              - { label: "Title", name: "title", widget: "string", required: false }
+              - { label: "Image", name: "image", widget: "image" }
+              - { label: "Image Description", name: "image_alt", widget: "string", required: false }
+              - { label: "Text", name: "text", widget: "markdown" }
+              - { label: "Button Text", name: "button_text", widget: "string" }
+              - { label: "Button URL", name: "button_url", widget: "string" }
+          - label: "Quotes"
+            name: "quotes"
+            widget: "list"
+            required: false
+            fields:
+              - { label: "Quote", name: "text", widget: "text" }
+              - { label: "Author", name: "author", widget: "string" }
+          - { label: "Tagline", name: "tagline", widget: "string", hint: "Heading of the last section" }
+          - { label: "About Text", name: "about_text", widget: "text" }
+          - label: "About Buttons"
+            name: "about_buttons"
+            widget: "list"
+            fields:
+              - { label: "Button Text", name: "text", widget: "string" }
+              - { label: "Button URL", name: "url", widget: "string" }
+          - { label: "Emblem Image", name: "landing_bg", widget: "image", hint: "Shown beside the last section" }
 
       - name: "navigation"
         label: "Navigation & Social Links"
@@ -66,6 +119,8 @@ collections:
         file: "_data/scavenger.json"
         format: "json"
         fields:
+          - { label: "Search and Share Description", name: "meta_description", widget: "string", required: false }
+          - { label: "Share Image", name: "share_image", widget: "image", required: false, hint: "Shown when this page is shared on Discord, Facebook etc. Cropped to 1200 x 630" }
           - { label: "Hero Background Image", name: "hero_bg", widget: "image", hint: "Full-screen fixed background image for this page" }
           - { label: "Product Title (text)", name: "title", widget: "string", default: "Scavenger" }
           - { label: "Title Text Color", name: "title_color", widget: "string", default: "#ffffff", required: false, hint: "Enter a hex color code, e.g. #ffffff for white, #000000 for black" }
@@ -141,6 +196,8 @@ collections:
         file: "_data/skullbox.json"
         format: "json"
         fields:
+          - { label: "Search and Share Description", name: "meta_description", widget: "string", required: false }
+          - { label: "Share Image", name: "share_image", widget: "image", required: false, hint: "Shown when this page is shared on Discord, Facebook etc. Cropped to 1200 x 630" }
           - { label: "Hero Background Image", name: "hero_bg", widget: "image", hint: "Full-screen fixed background image for this page" }
           - { label: "Product Title (text)", name: "title", widget: "string", default: "Skullbox" }
           - { label: "Title Text Color", name: "title_color", widget: "string", default: "#ffffff", required: false, hint: "Enter a hex color code, e.g. #ffffff for white, #000000 for black" }

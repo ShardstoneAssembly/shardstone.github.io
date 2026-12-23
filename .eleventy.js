@@ -21,6 +21,8 @@ module.exports = function(eleventyConfig) {
       .sort((a, b) => b.date - a.date);
   });
 
+  require('./.eleventy-images.js')(eleventyConfig);
+
   // Changes on every build so browsers fetch the current stylesheet
   eleventyConfig.addGlobalData('buildVersion', String(Date.now()));
 
