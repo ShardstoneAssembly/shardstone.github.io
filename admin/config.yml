@@ -83,6 +83,17 @@ collections:
             fields:
               - { label: "Button Text", name: "text", widget: "string", hint: "e.g. Buy Now, Kickstarter, Free Preview" }
               - { label: "Button URL", name: "url", widget: "string" }
+          - { label: "Shop Name", name: "shop_name", widget: "string", required: false, hint: "Shop for the price list below, e.g. RPG Trader" }
+          - { label: "Shop Product URL", name: "shop_url", widget: "string", required: false, hint: "Product page that the price list links to" }
+          - label: "Editions & Prices"
+            name: "editions"
+            widget: "list"
+            required: false
+            hint: "Update these when prices change in the shop"
+            fields:
+              - { label: "Edition", name: "name", widget: "string" }
+              - { label: "Price", name: "price", widget: "string", hint: "e.g. $20 or Free" }
+              - { label: "What is included", name: "details", widget: "string", required: false }
           - label: "Screenshot Gallery"
             name: "gallery"
             widget: "list"
@@ -107,6 +118,17 @@ collections:
                 fields:
                   - { label: "Button Text", name: "text", widget: "string" }
                   - { label: "Button URL", name: "url", widget: "string" }
+              - { label: "Shop Name", name: "shop_name", widget: "string", required: false, hint: "Shop for the price list below, e.g. RPG Trader" }
+              - { label: "Shop Product URL", name: "shop_url", widget: "string", required: false, hint: "Product page that the price list links to" }
+              - label: "Editions & Prices"
+                name: "editions"
+                widget: "list"
+                required: false
+                hint: "Update these when prices change in the shop"
+                fields:
+                  - { label: "Edition", name: "name", widget: "string" }
+                  - { label: "Price", name: "price", widget: "string", hint: "e.g. $20 or Free" }
+                  - { label: "What is included", name: "details", widget: "string", required: false }
               - label: "Screenshot Gallery"
                 name: "gallery"
                 widget: "list"
@@ -136,6 +158,17 @@ collections:
             fields:
               - { label: "Button Text", name: "text", widget: "string" }
               - { label: "Button URL", name: "url", widget: "string" }
+          - { label: "Shop Name", name: "shop_name", widget: "string", required: false, hint: "Shop for the price list below, e.g. RPG Trader" }
+          - { label: "Shop Product URL", name: "shop_url", widget: "string", required: false, hint: "Product page that the price list links to" }
+          - label: "Editions & Prices"
+            name: "editions"
+            widget: "list"
+            required: false
+            hint: "Update these when prices change in the shop"
+            fields:
+              - { label: "Edition", name: "name", widget: "string" }
+              - { label: "Price", name: "price", widget: "string", hint: "e.g. $20 or Free" }
+              - { label: "What is included", name: "details", widget: "string", required: false }
           - label: "Screenshot Gallery"
             name: "gallery"
             widget: "list"
@@ -160,6 +193,17 @@ collections:
                 fields:
                   - { label: "Button Text", name: "text", widget: "string" }
                   - { label: "Button URL", name: "url", widget: "string" }
+              - { label: "Shop Name", name: "shop_name", widget: "string", required: false, hint: "Shop for the price list below, e.g. RPG Trader" }
+              - { label: "Shop Product URL", name: "shop_url", widget: "string", required: false, hint: "Product page that the price list links to" }
+              - label: "Editions & Prices"
+                name: "editions"
+                widget: "list"
+                required: false
+                hint: "Update these when prices change in the shop"
+                fields:
+                  - { label: "Edition", name: "name", widget: "string" }
+                  - { label: "Price", name: "price", widget: "string", hint: "e.g. $20 or Free" }
+                  - { label: "What is included", name: "details", widget: "string", required: false }
               - label: "Screenshot Gallery"
                 name: "gallery"
                 widget: "list"
