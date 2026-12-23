@@ -19,6 +19,10 @@
       "url": "https://www.instagram.com/shardstoneassembly/"
     },
     {
+      "platform": "bluesky",
+      "url": "https://bsky.app/profile/shardstone.bsky.social"
+    },
+    {
       "platform": "youtube",
       "url": "https://www.youtube.com/channel/UCsYh0GtP18gA6Y5r-jftYlQ"
     },
@@ -33,6 +37,10 @@
     {
       "platform": "drivethrurpg",
       "url": "https://www.drivethrurpg.com/browse/pub/11676/Shardstone-Assembly"
+    },
+    {
+      "platform": "rpgtrader",
+      "url": "https://rpgtrader.com/creator/2108/shardstone-assembly"
     }
   ]
 }

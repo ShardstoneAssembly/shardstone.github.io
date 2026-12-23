@@ -109,6 +109,7 @@ collections:
                   - { label: "Itch.io", value: "itchio" }
                   - { label: "Twitter / X", value: "twitter" }
                   - { label: "DriveThruRPG", value: "drivethrurpg" }
+                  - { label: "RPG Trader", value: "rpgtrader" }
                   - { label: "Link (chain icon)", value: "link" }
               - { label: "URL", name: "url", widget: "string" }
 

@@ -1,4 +1,4 @@
-{% set socialNames = { instagram: "Instagram", youtube: "YouTube", discord: "Discord", itchio: "itch.io", drivethrurpg: "DriveThruRPG", bluesky: "BlueSky", facebook: "Facebook", twitter: "Twitter / X", link: "Website" } %}
+{% set socialNames = { instagram: "Instagram", youtube: "YouTube", discord: "Discord", itchio: "itch.io", drivethrurpg: "DriveThruRPG", rpgtrader: "RPG Trader", bluesky: "BlueSky", facebook: "Facebook", twitter: "Twitter / X", link: "Website" } %}
 <nav class="nav">
 
   <div class="nav-links">
@@ -28,6 +28,8 @@
       <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747l7.73-8.835L1.254 2.25H8.08l4.259 5.631zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
       {% elif social.platform == "drivethrurpg" %}
       <svg viewBox="1.7 1.7 20.6 20.6" xmlns="http://www.w3.org/2000/svg"><path d="M12.00 7.65L7.72 15.18L16.28 15.18zM12.42 1.72L12.42 6.37L20.10 6.13zM11.58 1.72L3.90 6.13L11.58 6.37zM20.91 6.94L12.71 7.20L16.98 14.71zM3.09 6.94L7.02 14.71L11.29 7.20zM21.18 8.26L17.58 15.38L21.18 16.87zM2.82 8.26L2.82 16.87L6.42 15.38zM13.36 21.74L20.65 17.56L17.16 16.12zM10.64 21.74L6.84 16.12L3.35 17.56zM12.00 22.25L16.21 16.02L7.79 16.02z"/></svg>
+      {% elif social.platform == "rpgtrader" %}
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.2 5.3C9.3 3.7 6.3 3 2 3a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1c4 0 6.9.6 9.2 2.2zM12.8 5.3C14.7 3.7 17.7 3 22 3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1c-4 0-6.9.6-9.2 2.2z"/></svg>
       {% elif social.platform == "link" %}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
       {% endif %}

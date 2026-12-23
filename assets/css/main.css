@@ -846,7 +846,8 @@ figcaption {
   }
   .nav-brand { order: 1; text-align: left; letter-spacing: 0.1em; }
   .nav-social { order: 2; gap: 0; }
-  .social-icon { padding: 8px 5px; }
+  .social-icon { padding: 8px 3px; }
+  .social-icon svg { width: 18px; height: 18px; }
   .nav-links { order: 3; grid-column: 1 / -1; gap: 24px; }
   .nav-link { padding: 10px 0; }
 
@@ -892,4 +893,10 @@ figcaption {
     grid-template-columns: 72px 1fr;
   }
   .j-arrow { display: none; }
+}
+
+/* Very narrow phones */
+@media (max-width: 350px) {
+  .nav { padding: 0 10px 0 16px; gap: 4px; }
+  .nav-brand { font-size: 14px; letter-spacing: 0.03em; }
 }
