@@ -9,7 +9,9 @@ eleventyComputed:
 ---
 <main class="links-page">
   <img src="{{ links.image }}" alt="" class="links-art" sizes="(max-width: 768px) 800px, 100vw" fetchpriority="high">
-  <div class="links-inner">
+  <div class="links-inner{% if links.side_image %} links-inner--art{% endif %}">
+    <div class="links-main">
+    {% if links.side_image %}<img src="{{ links.side_image }}" alt="{{ links.side_image_alt }}" class="links-side" sizes="320px" loading="lazy">{% endif %}
     <h1>{{ links.title }}</h1>
     <p class="links-intro">{{ links.text }}</p>
 
@@ -25,6 +27,7 @@ eleventyComputed:
       </li>
       {% endfor %}
     </ul>
+    </div>
 
     <div class="links-buttons">
       {% for btn in links.buttons %}<a href="{{ btn.url }}">{{ btn.text }}</a>{% endfor %}

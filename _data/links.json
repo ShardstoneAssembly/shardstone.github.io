@@ -2,6 +2,8 @@
   "image": "/assets/images/merqual_valley.jpg",
   "title": "Shardstone Assembly",
   "text": "Tabletop worlds by Dominus and Marquis. Home of Scavenger and Sküllbox.",
+  "side_image": "/assets/images/Ishanya3.png",
+  "side_image_alt": "Ishanya, a scavenger in a pale cloak, holding a curved blade",
   "products": [
     {
       "title": "Scavenger Quickstart",
