@@ -1,0 +1,19 @@
+{# Price list for one shop. Expects `product` to hold shop_name, shop_url and editions. #}
+{% if product.editions and product.editions.length %}
+<div class="editions">
+  <h3 class="editions-heading">
+    {% if product.shop_url %}<a href="{{ product.shop_url }}" target="_blank" rel="noopener noreferrer">On {{ product.shop_name }}</a>{% else %}On {{ product.shop_name }}{% endif %}
+  </h3>
+  <ul class="editions-list">
+    {% for ed in product.editions %}
+    <li>
+      <a href="{{ product.shop_url }}" class="edition" target="_blank" rel="noopener noreferrer">
+        <span class="edition-name">{{ ed.name }}</span>
+        <span class="edition-price">{{ ed.price }}</span>
+        {% if ed.details %}<span class="edition-details">{{ ed.details }}</span>{% endif %}
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}

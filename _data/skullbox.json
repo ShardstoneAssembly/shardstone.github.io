@@ -19,8 +19,21 @@
       "url": "https://www.drivethrurpg.com/en/product/348544/skuellbox-1?src=hottest_filtered"
     },
     {
+      "text": "RPG TRADER",
+      "url": "https://rpgtrader.com/products/11357/skullbox"
+    },
+    {
       "text": "PRINTS",
       "url": "https://www.inprnt.com/gallery/shardstone/"
+    }
+  ],
+  "shop_name": "RPG Trader",
+  "shop_url": "https://rpgtrader.com/products/11357/skullbox",
+  "editions": [
+    {
+      "name": "Sküllbox",
+      "price": "From $5",
+      "details": "Pay what you want. Game PDF as spreads and single pages, the Halloween Tricks expansion, character card and wallpaper."
     }
   ],
   "gallery": [
@@ -49,6 +62,19 @@
         {
           "text": "FREE DOWNLOAD",
           "url": "https://shardstone.itch.io/skullboxdlc"
+        },
+        {
+          "text": "RPG TRADER",
+          "url": "https://rpgtrader.com/products/11357/skullbox"
+        }
+      ],
+      "shop_name": "RPG Trader",
+      "shop_url": "https://rpgtrader.com/products/11357/skullbox",
+      "editions": [
+        {
+          "name": "Included with Sküllbox",
+          "price": "From $5",
+          "details": "Halloween Tricks comes with the full game on RPG Trader."
         }
       ],
       "gallery": [

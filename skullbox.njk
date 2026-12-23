@@ -30,6 +30,7 @@ title: Skullbox — Shardstone Assembly
               <a href="{{ skullbox.buy_url }}" class="btn" target="_blank" rel="noopener noreferrer">{{ skullbox.buy_text if skullbox.buy_text else "Buy Now" }}</a>
             {% endif %}
           </div>
+          {% set product = skullbox %}{% include "editions.njk" %}
         </div>
         {% if skullbox.cover_image %}
         <div class="product-cover">
@@ -63,6 +64,7 @@ title: Skullbox — Shardstone Assembly
             <div class="product-buttons">
               {% if ep.buttons and ep.buttons.length %}{% for btn in ep.buttons %}<a href="{{ btn.url }}" class="btn" target="_blank" rel="noopener noreferrer">{{ btn.text }}</a>{% endfor %}{% endif %}
             </div>
+            {% set product = ep %}{% include "editions.njk" %}
           </div>
           {% if ep.cover_image %}
           <div class="product-cover">

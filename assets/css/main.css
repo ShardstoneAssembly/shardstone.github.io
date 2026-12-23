@@ -269,6 +269,31 @@ a { color: inherit; text-decoration: none; }
   margin-top: 8px;
 }
 
+/* Shop price list under the product buttons */
+.editions { margin-top: 32px; }
+.editions-heading {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.editions-heading a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.editions-list { list-style: none; border-top: 1px solid rgba(255,255,255,0.25); }
+.edition {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.25);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.edition-name, .edition-price { font-weight: 700; }
+.edition-price { text-align: right; white-space: nowrap; }
+.edition-details { grid-column: 1; font-size: 14px; color: rgba(255,255,255,0.75); }
+.edition:hover .edition-name { text-decoration: underline; text-underline-offset: 4px; }
+
 /* Gallery — transparent, sits over fixed background */
 .gallery {
   padding: 0 var(--gutter) 48px;

@@ -19,8 +19,36 @@
       "url": "https://www.drivethrurpg.com/en/product/333647/scavenger-nomads-of-uncharted-worlds"
     },
     {
+      "text": "RPG TRADER",
+      "url": "https://rpgtrader.com/products/11354/scavenger-nomads-of-uncharted-worlds"
+    },
+    {
       "text": "PRINTS",
       "url": "https://www.inprnt.com/gallery/shardstone/"
+    }
+  ],
+  "shop_name": "RPG Trader",
+  "shop_url": "https://rpgtrader.com/products/11354/scavenger-nomads-of-uncharted-worlds",
+  "editions": [
+    {
+      "name": "Digital Wanderer",
+      "price": "$12",
+      "details": "Book PDFs as spreads and single pages, plus a wallpaper pack."
+    },
+    {
+      "name": "Digital Warlord",
+      "price": "$20",
+      "details": "Everything in Wanderer, plus maps, adventuring gear, pregenerated characters, character sheet and art sketchbook."
+    },
+    {
+      "name": "Hardcover, Standard",
+      "price": "$39",
+      "details": "Standard quality print, plus all the digital files."
+    },
+    {
+      "name": "Hardcover, Premium",
+      "price": "$79",
+      "details": "Premium quality print, plus all the digital files."
     }
   ],
   "gallery": [
@@ -83,6 +111,29 @@
         {
           "text": "ITCH.IO",
           "url": "https://shardstone.itch.io/crimsoncatalyst"
+        },
+        {
+          "text": "RPG TRADER",
+          "url": "https://rpgtrader.com/products/11356/scavenger-crimson-catalyst"
+        }
+      ],
+      "shop_name": "RPG Trader",
+      "shop_url": "https://rpgtrader.com/products/11356/scavenger-crimson-catalyst",
+      "editions": [
+        {
+          "name": "Digital",
+          "price": "$20",
+          "details": "465-page book as spreads and single pages, plus character sheet and wallpaper."
+        },
+        {
+          "name": "Hardcover, Standard",
+          "price": "$55",
+          "details": "Standard quality print, plus the PDF, character sheet and wallpaper."
+        },
+        {
+          "name": "Hardcover, Premium",
+          "price": "$135",
+          "details": "Premium quality print, plus the PDF, character sheet and wallpaper."
         }
       ],
       "gallery": [
@@ -111,6 +162,19 @@
         {
           "text": "Free Download",
           "url": "https://shardstone.itch.io/scavenger-quickstart"
+        },
+        {
+          "text": "RPG TRADER",
+          "url": "https://rpgtrader.com/products/11355/scavenger-quickstart"
+        }
+      ],
+      "shop_name": "RPG Trader",
+      "shop_url": "https://rpgtrader.com/products/11355/scavenger-quickstart",
+      "editions": [
+        {
+          "name": "Quickstart",
+          "price": "Free",
+          "details": "14-page PDF introduction to the setting."
         }
       ],
       "gallery": [
