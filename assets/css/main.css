@@ -818,6 +818,8 @@ figcaption {
 .newsletter-row input { flex: 1; min-width: 0; padding: 0 16px; background: #fff; color: #1a1a1a; }
 .newsletter-row button { padding: 0 24px; background: #111; color: #fff; font-weight: 700; cursor: pointer; transition: background 0.2s; }
 .newsletter-row button:hover { background: #333; }
+.newsletter-row button:disabled { background: #444; cursor: progress; }
+.newsletter-wait { font-weight: 700; margin-top: 12px; }
 .newsletter-row :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .newsletter .newsletter-small { font-size: 14px; line-height: 1.5; margin-top: 12px; }
 
@@ -926,7 +928,10 @@ figcaption {
 .links-products img { grid-row: 1 / -1; width: 72px; height: 100%; min-height: 96px; object-fit: cover; object-position: top; }
 .links-name { grid-area: 2 / 2; font-size: 18px; font-weight: 700; line-height: 1.25; }
 .links-text { grid-area: 3 / 2; font-size: 15px; line-height: 1.35; margin-top: 2px; text-wrap: balance; }
-.links-price { grid-area: 1 / 3 / -1 / 4; align-self: center; font-size: 17px; font-weight: 700; white-space: nowrap; }
+.links-end { grid-area: 1 / 3 / -1 / 4; align-self: center; display: flex; align-items: center; gap: 12px; }
+.links-end svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; transition: transform 0.2s; }
+.links-products a:hover .links-end svg { transform: translateX(4px); }
+.links-price { font-size: 17px; font-weight: 700; white-space: nowrap; }
 .links-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
 .links-buttons a {
   flex: 1 1 auto;

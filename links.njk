@@ -20,7 +20,7 @@ eleventyComputed:
           <img src="{{ item.image }}" alt="" sizes="72px">
           <span class="links-name">{{ item.title }}</span>
           <span class="links-text">{{ item.text }}</span>
-          {% if item.price %}<span class="links-price">{{ item.price }}</span>{% endif %}
+          <span class="links-end">{% if item.price %}<span class="links-price">{{ item.price }}</span>{% endif %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
         </a>
       </li>
       {% endfor %}

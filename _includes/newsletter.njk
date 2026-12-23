@@ -17,8 +17,25 @@
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_next" value="https://shardstone.net/thanks/">
       <input type="hidden" name="_autoresponse" value="{{ news.welcome_email }}">
+      <p class="newsletter-wait" role="status" hidden>Sending your signup. This can take a minute, so please keep this page open.</p>
       <p class="newsletter-small">{{ news.small_print }}</p>
     </form>
   </div>
+  <script>
+  (function () {
+    var form = document.querySelector('.newsletter form');
+    var button = form.querySelector('button');
+    var wait = form.querySelector('.newsletter-wait');
+    var label = button.textContent;
+    function sending(on) {
+      button.disabled = on;
+      button.textContent = on ? 'Sending…' : label;
+      wait.hidden = !on;
+    }
+    form.addEventListener('submit', function () { sending(true); });
+    // Reset when the visitor comes back with the browser's Back button
+    window.addEventListener('pageshow', function () { sending(false); });
+  })();
+  </script>
 </section>
 {% endif %}
