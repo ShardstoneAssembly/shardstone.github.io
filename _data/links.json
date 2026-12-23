@@ -1,5 +1,5 @@
 {
-  "image": "/assets/images/crimson-catalyst-banner.jpg",
+  "image": "/assets/images/merqual_valley.jpg",
   "title": "Shardstone Assembly",
   "text": "Tabletop worlds by Dominus and Marquis. Home of Scavenger and Sküllbox.",
   "products": [
@@ -11,14 +11,14 @@
       "url": "/scavenger/#scavenger-quickstart"
     },
     {
-      "title": "Scavenger: Nomads",
-      "text": "A Bronze Age world for 5E. Now in print.",
+      "title": "Nomads of Uncharted Worlds",
+      "text": "Scavenger setting for 5E. Now in print.",
       "price": "From $12",
       "image": "/assets/images/Coverart.jpg",
       "url": "/scavenger/"
     },
     {
-      "title": "Crimson Catalyst",
+      "title": "Scavenger: Crimson Catalyst",
       "text": "464+ pages of alien magic and monsters.",
       "price": "From $20",
       "image": "/assets/images/scavcrimsoncover.jpg",
