@@ -895,8 +895,62 @@ figcaption {
   .j-arrow { display: none; }
 }
 
+/* ============================================================
+   LINKS PAGE (for social media bios)
+   ============================================================ */
+.links-page { position: relative; background: #111; color: #fff; }
+.links-art {
+  width: 100%;
+  height: clamp(300px, 38vw, 58vh);
+  object-fit: cover;
+  object-position: 14% 100%;
+  -webkit-mask-image: linear-gradient(to top, transparent, #000 14%);
+  mask-image: linear-gradient(to top, transparent, #000 14%);
+}
+.links-inner { position: relative; max-width: 560px; margin: 0 auto; padding: 12px 16px 40px; }
+.links-page h1 { font-family: var(--font-display); font-size: clamp(34px, 11.2vw, 64px); font-weight: 400; letter-spacing: 0.03em; line-height: 1; }
+.links-intro { font-size: 17px; line-height: 1.5; margin: 10px 0 24px; text-wrap: pretty; }
+.links-products { list-style: none; display: grid; gap: 10px; }
+.links-products a {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+  grid-template-rows: minmax(10px, 1fr) auto auto minmax(10px, 1fr);
+  column-gap: 16px;
+  padding-right: 16px;
+  background: #262626;
+  transition: background 0.2s;
+}
+.links-products a:hover { background: #383838; }
+.links-products li:first-child a { background: #a51807; }
+.links-products li:first-child a:hover { background: #c41e0a; }
+.links-products img { grid-row: 1 / -1; width: 72px; height: 100%; min-height: 96px; object-fit: cover; object-position: top; }
+.links-name { grid-area: 2 / 2; font-size: 18px; font-weight: 700; line-height: 1.25; }
+.links-text { grid-area: 3 / 2; font-size: 15px; line-height: 1.35; margin-top: 2px; text-wrap: balance; }
+.links-price { grid-area: 1 / 3 / -1 / 4; align-self: center; font-size: 17px; font-weight: 700; white-space: nowrap; }
+.links-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.links-buttons a {
+  flex: 1 1 auto;
+  min-height: 48px;
+  display: grid;
+  place-items: center;
+  padding: 8px 16px;
+  border: 1.5px solid rgba(255,255,255,0.6);
+  font-size: 16px;
+  font-weight: 700;
+  transition: background 0.2s, color 0.2s;
+}
+.links-buttons a:hover { background: #fff; color: #111; }
+.links-social { display: flex; justify-content: space-between; max-width: 400px; margin: 20px auto 0; }
+.links-social .social-icon { color: #fff; opacity: 0.85; padding: 12px 8px; }
+.links-social .social-icon svg { width: 24px; height: 24px; }
+.links-social .social-icon svg:not([fill="none"]) { fill: #fff; }
+.links-page a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
 /* Very narrow phones */
 @media (max-width: 350px) {
   .nav { padding: 0 10px 0 16px; gap: 4px; }
   .nav-brand { font-size: 14px; letter-spacing: 0.03em; }
+  .links-products a { column-gap: 12px; padding-right: 12px; }
+  .links-name { font-size: 17px; }
+  .links-price { font-size: 15px; }
 }
