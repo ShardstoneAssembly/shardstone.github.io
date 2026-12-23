@@ -230,7 +230,7 @@ a { color: inherit; text-decoration: none; }
   font-family: var(--font-display);
   font-size: clamp(32px, 5vw, 56px);
   letter-spacing: 0.18em;
-  color: var(--text);
+  color: var(--text-light);
 }
 
 .product-entry-inner {
@@ -270,21 +270,21 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* Shop price list under the product buttons */
-.editions { margin-top: 32px; }
+.editions { margin-top: 56px; }
 .editions-heading {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  margin-bottom: 10px;
+  margin-bottom: 18px;
 }
 .editions-heading a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .editions-list { list-style: none; border-top: 1px solid rgba(255,255,255,0.25); }
 .edition {
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 2px 16px;
-  padding: 12px 0;
+  gap: 6px 16px;
+  padding: 20px 0;
   border-bottom: 1px solid rgba(255,255,255,0.25);
   font-size: 15px;
   line-height: 1.5;
