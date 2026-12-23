@@ -92,12 +92,12 @@ a { color: inherit; text-decoration: none; }
   align-items: center;
   justify-content: center;
   transition: opacity 0.2s;
-  opacity: 0.5;
+  opacity: 0.68;
 }
 .social-icon:hover { opacity: 1; }
 .social-icon svg {
-  width: 17px;
-  height: 17px;
+  width: 19px;
+  height: 19px;
   fill: var(--text);
   stroke: none;
 }
@@ -791,6 +791,47 @@ figcaption {
 
 
 /* ============================================================
+   NEWSLETTER AND SHORT MESSAGE PAGES
+   ============================================================ */
+.newsletter { position: relative; background: #a51807; color: #fff; padding: 64px var(--gutter); }
+.newsletter-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 64px;
+  align-items: center;
+}
+.newsletter h2 {
+  font-family: var(--font-display);
+  font-size: clamp(34px, 3.6vw, 48px);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+  text-wrap: balance;
+  margin-bottom: 12px;
+}
+.newsletter p { font-size: 17px; line-height: 1.55; }
+.newsletter label { display: block; font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+.newsletter-row { display: flex; }
+.newsletter-row input, .newsletter-row button { font: inherit; font-size: 17px; height: 52px; border: 0; border-radius: 0; }
+.newsletter-row input { flex: 1; min-width: 0; padding: 0 16px; background: #fff; color: #1a1a1a; }
+.newsletter-row button { padding: 0 24px; background: #111; color: #fff; font-weight: 700; cursor: pointer; transition: background 0.2s; }
+.newsletter-row button:hover { background: #333; }
+.newsletter-row :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.newsletter .newsletter-small { font-size: 14px; line-height: 1.5; margin-top: 12px; }
+
+.message-page {
+  min-height: calc(100vh - var(--nav-height));
+  padding: 96px var(--gutter);
+  max-width: 1256px;
+  margin: 0 auto;
+}
+.message-page h1 { font-family: var(--font-display); font-size: clamp(44px, 6vw, 72px); font-weight: 400; letter-spacing: 0.04em; line-height: 1; }
+.message-page p { font-size: 18px; line-height: 1.6; max-width: 34em; margin: 20px 0 28px; }
+
+
+/* ============================================================
    RESPONSIVE
    ============================================================ */
 @media (max-width: 768px) {
@@ -805,7 +846,8 @@ figcaption {
   }
   .nav-brand { order: 1; text-align: left; letter-spacing: 0.1em; }
   .nav-social { order: 2; gap: 0; }
-  .social-icon { padding: 9px 6px; }
+  .social-icon { padding: 8px 3px; }
+  .social-icon svg { width: 18px; height: 18px; }
   .nav-links { order: 3; grid-column: 1 / -1; gap: 24px; }
   .nav-link { padding: 10px 0; }
 
@@ -829,6 +871,9 @@ figcaption {
   .home-feature > img, .home-about > img { min-height: 0; height: auto; aspect-ratio: 4 / 3; }
   .home-feature-text, .home-about-text { padding: 40px var(--gutter) 56px; }
 
+  .newsletter { padding: 48px var(--gutter); }
+  .newsletter-inner { grid-template-columns: minmax(0, 1fr); }
+
   .product-title-logo { max-width: 100%; height: auto; }
   .product-entry-title { text-align: center; letter-spacing: 0.1em; }
 
@@ -848,4 +893,10 @@ figcaption {
     grid-template-columns: 72px 1fr;
   }
   .j-arrow { display: none; }
+}
+
+/* Very narrow phones */
+@media (max-width: 350px) {
+  .nav { padding: 0 10px 0 16px; gap: 4px; }
+  .nav-brand { font-size: 14px; letter-spacing: 0.03em; }
 }
