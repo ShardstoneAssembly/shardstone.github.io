@@ -140,39 +140,98 @@ a { color: inherit; text-decoration: none; }
 .home-btn--main:hover { background: #fff; border-color: #fff; color: #111; }
 .home a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
-.home-hero {
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Banner: a sideways scroller, so swiping works without script */
+.home-hero { position: relative; background: #111; color: #fff; }
+.hero-track {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.hero-track::-webkit-scrollbar { display: none; }
+.hero-slide {
   position: relative;
+  flex: 0 0 100%;
+  min-width: 0;
   min-height: min(76vh, 760px);
   display: flex;
   align-items: flex-end;
-  background: #06120d;
-  color: #fff;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  overflow: hidden;
 }
-.home-hero-image {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.hero-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* Moves the figure clear of the text and fades the left edge into the background */
+.hero-image--shifted {
+  left: var(--shift);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 32%);
+  mask-image: linear-gradient(to right, transparent, #000 32%);
 }
-.home-hero::after {
+.hero-slide::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(3,12,8,0.88), rgba(3,12,8,0.35) 55%, rgba(3,12,8,0) 85%);
+  background:
+    linear-gradient(to top, rgba(8,8,8,0.9), rgba(8,8,8,0.45) 45%, rgba(8,8,8,0) 80%),
+    linear-gradient(to right, rgba(8,8,8,0.55), rgba(8,8,8,0) 60%);
 }
-.home-hero-text {
+.hero-text {
   position: relative;
   z-index: 1;
   width: 100%;
   max-width: calc(var(--home-width) + 2 * var(--gutter));
   margin: 0 auto;
-  padding: 120px var(--gutter) 64px;
+  padding: 120px var(--gutter) 92px;
 }
-.home-hero h1 { font-family: var(--font-display); font-size: 72px; font-weight: 400; line-height: 1; }
-.home-hero h1 img { width: min(560px, 100%); }
-.home-hero p { max-width: 34em; margin: 24px 0 28px; font-size: 19px; line-height: 1.55; }
-.home-hero .home-btn:not(.home-btn--main):hover { background: #fff; border-color: #fff; color: #111; }
+.hero-text h2 { font-family: var(--font-display); font-size: 72px; font-weight: 400; line-height: 1; }
+.hero-logo { width: auto; max-width: min(560px, 100%); max-height: 170px; }
+.hero-text p { text-wrap: pretty; max-width: 32em; margin: 24px 0 28px; font-size: 19px; line-height: 1.55; }
+.hero-text .home-btn:not(.home-btn--main):hover { background: #fff; border-color: #fff; color: #111; }
+
+.hero-controls {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 20px;
+  max-width: calc(var(--home-width) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 0 calc(var(--gutter) - 12px);
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+.hero-controls[hidden] { display: none; }
+.hero-controls button {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: none;
+  border: 0;
+  color: #fff;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.hero-controls button:focus-visible { outline: 3px solid #fff; outline-offset: -4px; }
+.hero-controls svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; }
+.hero-dots { display: flex; }
+.hero-dots button { width: 40px; }
+.hero-dots button::before { content: ''; width: 28px; height: 4px; background: rgba(255,255,255,0.45); transition: background 0.2s; }
+.hero-dots button:hover::before, .hero-dots button[aria-current="true"]::before { background: #fff; }
+.hero-play { margin-left: auto; }
+.hero-play .icon-play { fill: currentColor; }
+.is-playing .icon-play, .home-hero:not(.is-playing) .icon-pause { display: none; }
 
 .home-products { padding: 80px var(--gutter); }
 .home-products > * { max-width: var(--home-width); margin-left: auto; margin-right: auto; }
@@ -750,9 +809,18 @@ figcaption {
   .nav-links { order: 3; grid-column: 1 / -1; gap: 24px; }
   .nav-link { padding: 10px 0; }
 
-  .home-hero { min-height: 0; }
-  .home-hero-text { padding: 200px var(--gutter) 40px; }
-  .home-hero p { font-size: 17px; }
+  .hero-slide { min-height: 0; }
+  .hero-image {
+    left: 0;
+    height: 340px;
+    object-position: var(--focus) 50%;
+    -webkit-mask-image: linear-gradient(to top, transparent 8%, #000 42%);
+    mask-image: linear-gradient(to top, transparent 8%, #000 42%);
+  }
+  .hero-slide::after { background: none; }
+  .hero-text { padding: 290px var(--gutter) 84px; }
+  .hero-text p { font-size: 17px; margin: 20px 0 24px; }
+  .hero-logo { max-height: 104px; }
   .home-products, .home-quotes { padding-top: 56px; padding-bottom: 56px; }
   .home-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 16px; margin-top: 24px; }
   .home-card h3 { font-size: 17px; }

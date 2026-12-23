@@ -1,22 +1,58 @@
 {
   "meta_description": "Independent tabletop RPG books and zines: the Scavenger setting for D&D 5E, Crimson Catalyst, and Sküllbox, the punk rules-lite dungeon game.",
   "share_image": "/assets/images/shardstone_wall.jpg",
-  "hero": {
-    "image": "/assets/images/bg1.jpg",
-    "logo": "/assets/images/scavlogo.png",
-    "title": "Scavenger",
-    "text": "A ravaged Bronze Age world where the only hope is an ancient gateway to other dimensions. An illustrated campaign setting for D&D 5E.",
-    "buttons": [
-      {
-        "text": "Get the book",
-        "url": "/scavenger/"
-      },
-      {
-        "text": "Start with the free Quickstart",
-        "url": "/scavenger/#scavenger-quickstart"
-      }
-    ]
-  },
+  "slides": [
+    {
+      "image": "/assets/images/bg1.jpg",
+      "logo": "/assets/images/scavlogo.png",
+      "title": "Scavenger",
+      "text": "A ravaged Bronze Age world where the only hope is an ancient gateway to other dimensions. An illustrated campaign setting for D&D 5E.",
+      "buttons": [
+        {
+          "text": "Get the book",
+          "url": "/scavenger/"
+        },
+        {
+          "text": "Start with the free Quickstart",
+          "url": "/scavenger/#scavenger-quickstart"
+        }
+      ],
+      "image_shift": 0,
+      "phone_focus": 45
+    },
+    {
+      "image": "/assets/images/crimson-catalyst-banner.jpg",
+      "logo": "/assets/images/SCC_titlelogo.png",
+      "title": "Scavenger: Crimson Catalyst",
+      "text": "Rely on dangerous alien magic to survive the end of your world. Rules expansion, monster manual and adventure generator in over 464 pages.",
+      "buttons": [
+        {
+          "text": "Get Crimson Catalyst",
+          "url": "/scavenger/#scavenger-crimson-catalyst"
+        }
+      ],
+      "image_shift": 24,
+      "phone_focus": 50
+    },
+    {
+      "image": "/assets/images/skullwall1b.jpg",
+      "logo": "/assets/images/skullboxlogo-1.png",
+      "title": "Sküllbox",
+      "text": "You are a sentient punk skull. Use psychotic traps and weird contraband to keep wanna-be heroes from taking your stuff.",
+      "buttons": [
+        {
+          "text": "Get the zine",
+          "url": "/skullbox/"
+        },
+        {
+          "text": "See Halloween Tricks",
+          "url": "/skullbox/#skuellbox-halloween-tricks"
+        }
+      ],
+      "image_shift": 34,
+      "phone_focus": 31
+    }
+  ],
   "products_heading": "Books and zines",
   "products": [
     {

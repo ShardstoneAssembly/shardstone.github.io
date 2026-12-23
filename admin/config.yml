@@ -23,11 +23,14 @@ collections:
         fields:
           - { label: "Search and Share Description", name: "meta_description", widget: "string", hint: "Shown in Google and when the site is shared" }
           - { label: "Share Image", name: "share_image", widget: "image", hint: "Shown when the site is shared on Discord, Facebook etc. Cropped to 1200 x 630" }
-          - label: "Top Banner"
-            name: "hero"
-            widget: "object"
+          - label: "Top Banner Slides"
+            name: "slides"
+            widget: "list"
+            hint: "Shown one at a time, changing every few seconds. Add, remove or drag to reorder"
             fields:
               - { label: "Background Image", name: "image", widget: "image" }
+              - { label: "Move Image Right (%)", name: "image_shift", widget: "number", min: 0, max: 50, default: 0, required: false, hint: "On computers. Use 20 to 35 if the text covers the main figure" }
+              - { label: "Phone Focus (%)", name: "phone_focus", widget: "number", min: 0, max: 100, default: 50, required: false, hint: "Which part of the image phones show: 0 is the left edge, 100 the right" }
               - { label: "Logo Image", name: "logo", widget: "image", required: false, hint: "Leave empty to show the title as text" }
               - { label: "Title", name: "title", widget: "string" }
               - { label: "Text", name: "text", widget: "text" }

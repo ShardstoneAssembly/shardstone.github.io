@@ -62,7 +62,9 @@ async function replaceAsync(text, pattern, fn) {
 async function responsiveImage(tag, url, outDir) {
   const file = sourceFile(url);
   if (!file) return tag;
-  const sizes = await Promise.all(WIDTHS.map(w => webp(file, w, 78, outDir)));
+  // Full-width banners also need a larger copy for big screens
+  const widths = /\ssizes="[^"]*100vw"/.test(tag) ? [...WIDTHS, FULL_WIDTH] : WIDTHS;
+  const sizes = await Promise.all(widths.map(w => webp(file, w, 78, outDir)));
   const unique = sizes.filter((s, i) => sizes.findIndex(o => o.width === s.width) === i);
   const largest = unique[unique.length - 1];
   const full = await webp(file, FULL_WIDTH, 84, outDir);
