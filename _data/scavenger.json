@@ -67,14 +67,14 @@
     },
     {
       "image": "/assets/images/insided.jpg"
-    },
-    {
-      "image": "/assets/images/testimonial2.png"
-    },
-    {
-      "image": "/assets/images/testimonial1.png"
     }
   ],
+  "quote": {
+    "text": "Scavenger is a richly detailed and beautifully realised setting, with genuine mystery, mysticism and adventure over every hill. The mechanics are slick, polished and clever across the board, with interesting and nuanced options. I enjoyed my favourite ever spellcasting moment in all of RPGs with these rules. Can't recommend this enough.",
+    "name": "Lloyd Collins, Skald Publishing",
+    "image": "/assets/images/quote-lloyd-collins.png",
+    "side": "right"
+  },
   "extra_products": [
     {
       "title": "Kickstarter edition hardcover",
@@ -106,6 +106,12 @@
     },
     {
       "title": "Scavenger: Crimson Catalyst",
+      "quote": {
+        "text": "Crimson Catalyst introduces a world that is both familiar and alien. This is a vibrant setting, full of vivid color and memorable characters. Playing in this setting is embarking on an exploration of shardscience magic, mysteries, and the impossible. One of my favorite mechanics is Warlord Tricks, where you can do incredible feats as you progress in your abilities. Campaigns take shape and the stories that result are as rich and epic as myths from an age gone by.",
+        "name": "Taylor Jeffrey",
+        "image": "/assets/images/quote-taylor-jeffrey.png",
+        "side": "left"
+      },
       "title_logo": "/assets/images/SCC_titlelogo.png",
       "eyebrow": "",
       "cover_image": "/assets/images/scavcrimsoncover.jpg",

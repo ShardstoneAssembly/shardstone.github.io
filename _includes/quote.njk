@@ -1,0 +1,12 @@
+{# Full-width quote band. Expects `quote` to hold text, name, image and side ("left" or "right"). #}
+{% if quote and quote.text %}
+<section class="quote-band{% if quote.image %} quote-band--{{ quote.side or "right" }}{% endif %}">
+  <figure class="quote-band-inner">
+    <div class="quote-band-text">
+      <blockquote>{{ quote.text }}</blockquote>
+      {% if quote.name %}<figcaption>{{ quote.name }}</figcaption>{% endif %}
+    </div>
+    {% if quote.image %}<img src="{{ quote.image }}" alt="" class="quote-band-art" sizes="270px" loading="lazy">{% endif %}
+  </figure>
+</section>
+{% endif %}

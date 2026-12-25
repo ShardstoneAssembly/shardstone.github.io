@@ -55,6 +55,8 @@ eleventyComputed:
     </section>
     {% endif %}
 
+    {% set quote = scavenger.quote or false %}{% include "quote.njk" %}
+
     {% if scavenger.extra_products and scavenger.extra_products.length %}
       {% for ep in scavenger.extra_products %}
       <section class="product-entry product-entry--extra" id="{{ ep.title | slugify }}">
@@ -87,6 +89,7 @@ eleventyComputed:
         </div>
       </section>
       {% endif %}
+      {% set quote = ep.quote or false %}{% include "quote.njk" %}
       {% endfor %}
     {% endif %}
 

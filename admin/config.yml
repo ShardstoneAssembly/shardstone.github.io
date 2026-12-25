@@ -207,6 +207,17 @@ collections:
             hint: "Images shown in the grid below. Click to enlarge on the live site."
             fields:
               - { label: "Image", name: "image", widget: "image" }
+          - label: "Quote Band"
+            name: "quote"
+            widget: "object"
+            required: false
+            collapsed: true
+            hint: "Full-width quote shown below the gallery. Leave the quote empty to hide it"
+            fields:
+              - { label: "Quote", name: "text", widget: "text", required: false, hint: "Without quotation marks, they are added for you" }
+              - { label: "Name", name: "name", widget: "string", required: false }
+              - { label: "Character Image", name: "image", widget: "image", required: false, hint: "PNG with a transparent background" }
+              - { label: "Character Side", name: "side", widget: "select", options: ["left", "right"], default: "right", required: false }
           - label: "Additional Products"
             name: "extra_products"
             widget: "list"
@@ -242,6 +253,17 @@ collections:
                 required: false
                 fields:
                   - { label: "Image", name: "image", widget: "image" }
+              - label: "Quote Band"
+                name: "quote"
+                widget: "object"
+                required: false
+                collapsed: true
+                hint: "Full-width quote shown below the gallery. Leave the quote empty to hide it"
+                fields:
+                  - { label: "Quote", name: "text", widget: "text", required: false, hint: "Without quotation marks, they are added for you" }
+                  - { label: "Name", name: "name", widget: "string", required: false }
+                  - { label: "Character Image", name: "image", widget: "image", required: false, hint: "PNG with a transparent background" }
+                  - { label: "Character Side", name: "side", widget: "select", options: ["left", "right"], default: "right", required: false }
 
       - name: "skullbox"
         label: "Skullbox Page"

@@ -513,6 +513,39 @@ a { color: inherit; text-decoration: none; }
 }
 .gallery-item img:hover { opacity: 0.82; }
 
+/* Quote band: pale strip across the page, with the character's head rising above it */
+.quote-band {
+  margin: 96px 0 64px;
+  padding: 0 var(--gutter);
+  background: var(--bg-mid);
+  color: var(--text);
+}
+.quote-band-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 64px;
+  align-items: center;
+}
+.quote-band--right .quote-band-inner { grid-template-columns: minmax(0, 1fr) 270px; }
+.quote-band--left .quote-band-inner { grid-template-columns: 270px minmax(0, 1fr); }
+.quote-band--left .quote-band-art { order: -1; }
+.quote-band-text { padding: 56px 0; }
+.quote-band blockquote { font-size: clamp(20px, 1.9vw, 25px); font-weight: 500; line-height: 1.45; text-wrap: pretty; }
+.quote-band blockquote::before { content: '\201C'; }
+.quote-band blockquote::after { content: '\201D'; }
+.quote-band figcaption { font-style: normal; font-size: 16px; font-weight: 700; margin-top: 20px; color: var(--accent); }
+.quote-band-art { width: 100%; align-self: end; margin-top: -56px; }
+
+@media (max-width: 768px) {
+  .quote-band { margin: 40px 0 48px; }
+  .quote-band .quote-band-inner { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .quote-band-text { padding: 44px 0 28px; }
+  .quote-band .quote-band-art { order: 0; width: 190px; margin-top: 0; justify-self: end; }
+  .quote-band--left .quote-band-art { justify-self: start; }
+}
+
 /* ── Lightbox ── */
 .lightbox {
   display: none;
