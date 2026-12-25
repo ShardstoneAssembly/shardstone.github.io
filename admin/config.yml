@@ -171,6 +171,8 @@ collections:
           - { label: "Search and Share Description", name: "meta_description", widget: "string", required: false }
           - { label: "Share Image", name: "share_image", widget: "image", required: false, hint: "Shown when this page is shared on Discord, Facebook etc. Cropped to 1200 x 630" }
           - { label: "Hero Background Image", name: "hero_bg", widget: "image", hint: "Full-screen fixed background image for this page" }
+          - { label: "Trailer Video", name: "trailer_video", widget: "string", required: false, hint: "Path or web address of the MP4 shown at the top. Leave empty to hide the trailer" }
+          - { label: "Trailer Still", name: "trailer_poster", widget: "image", required: false, hint: "Shown while the trailer loads" }
           - { label: "Product Title (text)", name: "title", widget: "string", default: "Scavenger" }
           - { label: "Title Text Color", name: "title_color", widget: "string", default: "#ffffff", required: false, hint: "Enter a hex color code, e.g. #ffffff for white, #000000 for black" }
           - { label: "Title Logo Image", name: "title_logo", widget: "image", required: false, hint: "Upload a logo image to replace the text title. Leave empty to use text." }

@@ -8,6 +8,19 @@ eleventyComputed:
 
 <main class="product-page" style="--hero-bg: url('{{ scavenger.hero_bg }}');">
 
+  {% if scavenger.trailer_video %}
+  <section class="trailer" aria-label="Scavenger trailer">
+    <video class="trailer-video" id="trailer-video" src="{{ scavenger.trailer_video }}"{% if scavenger.trailer_poster %} poster="{{ scavenger.trailer_poster }}"{% endif %} width="1280" height="720" autoplay muted loop playsinline preload="metadata"></video>
+    <button type="button" class="trailer-play" id="trailer-play" aria-label="Play trailer" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+    </button>
+    <button type="button" class="trailer-sound" id="trailer-sound" aria-label="Turn sound on" title="Turn sound on">
+      <svg class="icon-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 5V4L8 9z"/><path class="line" d="M16.5 9.5l5 5m0-5l-5 5"/></svg>
+      <svg class="icon-sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 5V4L8 9z"/><path class="line" d="M16 9a4.2 4.2 0 0 1 0 6m2.5-8.5a7.8 7.8 0 0 1 0 11"/></svg>
+    </button>
+  </section>
+  {% endif %}
+
   <header class="product-page-header">
     {% if scavenger.title_logo %}
       <img src="{{ scavenger.title_logo }}" alt="{{ scavenger.title }}" class="product-title-logo">
@@ -108,3 +121,63 @@ eleventyComputed:
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
 })();
 </script>
+
+{% if scavenger.trailer_video %}
+<script>
+(function () {
+  var video = document.getElementById('trailer-video');
+  var sound = document.getElementById('trailer-sound');
+  var play = document.getElementById('trailer-play');
+  var firstSound = true;
+
+  // The trailer always starts muted, even when the browser restores the page
+  video.muted = true;
+
+  function start() {
+    var p = video.play();
+    if (p) p.catch(function () { play.hidden = false; });
+  }
+
+  function showSound() {
+    var label = video.muted ? 'Turn sound on' : 'Turn sound off';
+    sound.classList.toggle('is-on', !video.muted);
+    sound.setAttribute('aria-label', label);
+    sound.title = label;
+  }
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    video.removeAttribute('autoplay');
+    video.pause();
+    play.hidden = false;
+  } else {
+    start();
+  }
+
+  video.addEventListener('playing', function () { play.hidden = true; });
+  video.addEventListener('volumechange', showSound);
+  play.addEventListener('click', start);
+
+  sound.addEventListener('click', function () {
+    video.muted = !video.muted;
+    // The first time, restart so the music is heard from the beginning
+    if (!video.muted && firstSound) { firstSound = false; video.currentTime = 0; }
+    if (video.paused) start();
+  });
+
+  // Click the picture to pause or continue
+  video.addEventListener('click', function () {
+    if (video.paused) { start(); } else { video.pause(); play.hidden = false; }
+  });
+
+  // Rest while the trailer is scrolled out of view, unless the sound is on
+  var restedByScroll = false;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) {
+      if (!e[e.length - 1].isIntersecting) {
+        if (!video.paused && video.muted) { restedByScroll = true; video.pause(); }
+      } else if (restedByScroll) { restedByScroll = false; start(); }
+    }).observe(video);
+  }
+})();
+</script>
+{% endif %}
