@@ -8,6 +8,8 @@ eleventyComputed:
 
 <main class="product-page" style="--hero-bg: url('{{ skullbox.hero_bg }}');">
 
+  {% set product = skullbox %}{% include "trailer.njk" %}
+
   <header class="product-page-header">
     {% if skullbox.title_logo %}
       <img src="{{ skullbox.title_logo }}" alt="{{ skullbox.title }}" class="product-title-logo">
